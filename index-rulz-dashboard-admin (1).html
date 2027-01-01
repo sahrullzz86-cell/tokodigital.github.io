@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7f8">
+<title>Buat Pesanan - RULZ</title>
+<style>
+:root{--green:#75b987;--green-dark:#4f9b68;--ink:#30343a;--muted:#747b83;--line:#e2e5e7;--bg:#f3f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.topbar{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 680px)/2));box-shadow:0 2px 10px #0000000a;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.5px;color:#315b45;font-size:18px}
+.top-icons{display:flex;align-items:center;gap:22px;color:#58616a;font-size:25px}
+.wrap{max-width:680px;margin:24px auto;padding:0 14px 35px}
+.panel{background:#fff;border:1px solid #e8eaec;border-radius:13px;overflow:hidden;box-shadow:0 5px 20px #1a29330a}
+.heading{text-align:center;padding:25px 18px 22px;border-bottom:1px solid #edf0f1}
+.heading h1{font-size:25px;margin:0 0 14px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:white;padding:11px 17px;border-radius:12px;font-size:17px}
+form{padding:25px 28px 28px}
+.tabs{display:flex;gap:10px;margin:0 0 16px}
+.tab{flex:1;border:1px solid #dfe5e1;background:#fff;color:#59635d;border-radius:14px;padding:14px 10px;font-size:15px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.track-content{padding:25px 28px 28px}
+.track-content label{display:block;font-size:18px;color:#555c63;margin-bottom:13px}
+.track-content input{text-transform:uppercase;margin-bottom:16px}
+.status{display:inline-block;padding:7px 12px;border-radius:20px;background:#fff1cf;color:#946400;font-weight:700}
+.track-details{margin-top:12px;line-height:1.8}
+.track-details strong{color:#3f474d}
+.field{margin-bottom:24px}
+label{display:block;font-size:18px;color:#555c63;margin-bottom:13px}
+select,input{width:100%;height:66px;border:1px solid #dfe2e4;border-radius:22px;background:#fff;padding:0 20px;font-size:18px;color:#42484e;outline:none;box-shadow:0 1px 2px #00000008}
+select:focus,input:focus{border-color:#79b88b;box-shadow:0 0 0 3px #79b88b22}
+select:disabled{background:#f5f6f7;color:#9aa0a6}
+.fav{display:flex;align-items:center;gap:12px;font-size:17px;color:#555c63;margin:-10px 0 25px}
+.fav input{width:24px;height:24px;accent-color:var(--green);margin:0}
+.description{border:1px solid #7db68c;border-radius:22px;padding:22px 20px;min-height:96px;color:#656d72;font-size:17px;line-height:1.55;background:#fff;margin-bottom:29px}
+.limits{display:inline-flex;gap:7px;vertical-align:middle;margin-left:5px}
+.limits span{background:var(--green);color:#fff;border-radius:15px;padding:4px 10px;font-size:12px;font-weight:700}
+.price{height:66px;border:1px solid #dfe2e4;border-radius:22px;background:#f4f5f6;display:flex;align-items:center;overflow:hidden}
+.price span{padding:0 20px;border-right:1px solid #dfe2e4;color:#626970;font-size:18px;height:100%;display:flex;align-items:center}
+.price strong{padding:0 17px;font-size:18px;color:#42484e;font-weight:500}
+.submit{width:100%;height:62px;border:0;border-radius:22px;background:linear-gradient(100deg,#79bd8d,#68ae7e);color:white;font-size:19px;cursor:pointer;margin-top:4px;box-shadow:0 5px 13px #75b98733}
+.submit:active{transform:scale(.99)}
+.note{font-size:12px;color:#8a9095;text-align:center;margin:15px 0 0;line-height:1.5}
+.result{display:none;margin-top:18px;padding:16px;border:1px solid #b7d8bf;background:#f1faf3;border-radius:14px;font-size:14px;line-height:1.7}
+#adminPage input,#adminPage select{height:48px;border-radius:12px;font-size:15px;margin-bottom:12px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.stat{background:#f1f8f3;border:1px solid #dceee0;border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:#397b4c}.stat span{font-size:11px;color:#68736b}
+.admin-tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.small-btn{border:1px solid #dce2de;background:#fff;color:#465149;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
+.small-btn.primary{background:#68ae7e;border-color:#68ae7e;color:#fff}
+.small-btn.selected{background:#e5f4e9;border-color:#79b987;color:#347348}
+.admin-section{border:1px solid #e6ebe7;border-radius:13px;padding:15px;margin:14px 0}
+.admin-section h3{margin:0 0 14px;font-size:16px}
+.admin-form-row{display:flex;gap:8px;align-items:center}
+.admin-form-row input{flex:1;min-width:0}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.admin-grid label{font-size:13px;margin-bottom:7px}
+.category-admin{border:1px solid #e5e9e6;border-radius:11px;padding:12px;margin:10px 0}
+.category-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.service-admin,.order-admin{border-top:1px solid #edf0ee;padding:12px 0;margin-top:10px;font-size:13px;line-height:1.6}
+.service-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.service-actions button{font-size:12px;padding:7px 9px}
+.order-admin select{max-width:190px;height:40px!important;margin:7px 0!important}
+.empty{padding:18px;text-align:center;color:#858d87;font-size:13px}
+@media(max-width:520px){.topbar{height:70px;padding:0 20px}.wrap{margin:0 auto;padding:0 0 25px}.panel{border-radius:0;border-left:0;border-right:0}.heading h1{font-size:23px}form{padding:24px 20px}.stats{grid-template-columns:repeat(3,1fr)}.admin-grid{grid-template-columns:1fr}.admin-form-row{align-items:stretch}.admin-form-row .small-btn{white-space:nowrap}.field{margin-bottom:23px}label{font-size:17px}select,input{height:62px;font-size:17px}.description{font-size:16px}.submit{height:60px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">RULZ <span style="font-weight:400;color:#8b9690">STORE</span></div>
+  <div class="top-icons" aria-hidden="true"><span>☰</span><span>☾</span><span>◎</span></div>
+</header>
+
+<main class="wrap">
+<nav class="tabs" aria-label="Menu">
+  <button type="button" class="tab active" id="orderTab" onclick="showPage('order')">Buat Pesanan</button>
+  <button type="button" class="tab" id="trackTab" onclick="showPage('track')">Lacak Pesanan</button>
+  <button type="button" class="tab" id="adminTab" onclick="showPage('admin')">Admin</button>
+</nav>
+
+<section class="panel" id="orderPage">
+  <div class="heading">
+    <h1>🛒 Buat Pesanan</h1>
+    <div class="pill">◆ &nbsp; Kategori</div>
+  </div>
+
+  <form id="orderForm">
+    <div class="field">
+      <label for="category">Kategori</label>
+      <select id="category" required>
+        <option value="">Pilih...</option>
+        <option value="Instagram">Instagram</option>
+        <option value="TikTok">TikTok</option>
+        <option value="YouTube">YouTube</option>
+        <option value="Facebook">Facebook</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="service">Layanan</label>
+      <select id="service" required disabled>
+        <option value="">Pilih kategori terlebih dahulu...</option>
+      </select>
+    </div>
+
+    <label class="fav"><input type="checkbox" id="favoriteOnly"> Tampilkan layanan favorit saja</label>
+
+    <div class="description" id="description">Deskripsi layanan akan muncul setelah kamu memilih layanan.</div>
+
+    <div class="field">
+      <label for="target">Link/Target</label>
+      <input id="target" type="url" placeholder="Masukkan link akun atau postingan" required>
+    </div>
+
+    <div class="field">
+      <label for="quantity">Jumlah <span class="limits"><span id="minLabel">Min: 0</span><span id="maxLabel">Max: 0</span></span></label>
+      <input id="quantity" type="number" min="0" placeholder="Masukkan jumlah" required disabled>
+    </div>
+
+    <div class="field">
+      <label>Biaya</label>
+      <div class="price"><span>Rp</span><strong id="cost">0</strong></div>
+    </div>
+
+    <button class="submit" type="submit">Pesan</button>
+    <p class="note">Pastikan kategori, layanan, link, dan jumlah sudah benar sebelum memesan.</p>
+    <div class="result" id="result" role="status"></div>
+  </form>
+</section>
+
+<section class="panel" id="trackPage" style="display:none">
+  <div class="heading">
+    <h1>🔎 Lacak Pesanan</h1>
+    <div class="pill">Cek Status Pesanan</div>
+  </div>
+  <div class="track-content">
+    <label for="trackingCode">Kode Pesanan</label>
+    <input id="trackingCode" type="text" placeholder="Contoh: RULZ-A1B2C3" autocomplete="off">
+    <button type="button" class="submit" id="trackButton">Lacak Sekarang</button>
+    <div class="result" id="trackingResult" role="status" aria-live="polite"></div>
+    <p class="note">Masukkan kode pesanan yang kamu dapat setelah melakukan pemesanan.</p>
+  </div>
+</section>
+
+<section class="panel" id="adminPage" style="display:none">
+  <div class="heading">
+    <h1>⚙️ Dashboard Admin</h1>
+    <div class="pill">Kelola Toko RULZ</div>
+  </div>
+  <div class="track-content" id="adminLogin">
+    <label for="adminPassword">Password Admin</label>
+    <input id="adminPassword" type="password" placeholder="Masukkan password admin">
+    <button type="button" class="submit" id="adminLoginButton">Masuk Dashboard</button>
+    <p class="note">Password demo awal: rulzadmin123. Ganti di kode sebelum dipublikasikan.</p>
+    <div class="result" id="adminLoginMessage"></div>
+  </div>
+  <div id="adminDashboard" style="display:none;padding:22px">
+    <div class="admin-head">
+      <div><strong>Panel Pengelola</strong><div class="note" style="text-align:left">Atur kategori, layanan, harga, dan status pesanan.</div></div>
+      <button type="button" class="small-btn" id="adminLogout">Keluar</button>
+    </div>
+    <div class="stats" id="adminStats"></div>
+    <div class="admin-tabs">
+      <button class="small-btn selected" type="button" data-admin-tab="catalog">Kategori & Layanan</button>
+      <button class="small-btn" type="button" data-admin-tab="orders">Pesanan</button>
+    </div>
+    <div id="catalogPanel">
+      <div class="admin-section">
+        <h3>Tambah Kategori</h3>
+        <div class="admin-form-row">
+          <input id="newCategoryName" type="text" placeholder="Nama kategori baru">
+          <button class="small-btn primary" type="button" id="addCategory">Tambah</button>
+        </div>
+      </div>
+      <div class="admin-section">
+        <h3>Tambah / Edit Layanan</h3>
+        <input id="editServiceId" type="hidden">
+        <label for="serviceCategory">Kategori</label>
+        <select id="serviceCategory"></select>
+        <label for="serviceName">Nama layanan</label>
+        <input id="serviceName" type="text" placeholder="Contoh: Instagram Followers">
+        <label for="serviceDesc">Deskripsi</label>
+        <input id="serviceDesc" type="text" placeholder="Keterangan layanan">
+        <div class="admin-grid">
+          <div><label for="serviceMin">Minimal</label><input id="serviceMin" type="number" min="1" placeholder="100"></div>
+          <div><label for="serviceMax">Maksimal</label><input id="serviceMax" type="number" min="1" placeholder="10000"></div>
+          <div><label for="serviceRate">Harga per 1.000</label><input id="serviceRate" type="number" min="0" placeholder="5000"></div>
+        </div>
+        <label class="fav"><input id="serviceFav" type="checkbox"> Tandai sebagai favorit</label>
+        <div class="admin-form-row">
+          <button class="small-btn primary" type="button" id="saveService">Simpan Layanan</button>
+          <button class="small-btn" type="button" id="cancelEdit">Kosongkan</button>
+        </div>
+      </div>
+      <div class="admin-section">
+        <h3>Daftar Kategori & Layanan</h3>
+        <div id="catalogList"></div>
+      </div>
+    </div>
+    <div id="ordersPanel" style="display:none">
+      <div class="admin-section">
+        <h3>Daftar Pesanan</h3>
+        <div id="adminOrders"></div>
+      </div>
+    </div>
+    <p class="note">Versi ini menyimpan data di browser/perangkat ini saja. Untuk toko online sungguhan, hubungkan ke database dan login server.</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* Contoh layanan dan harga. Silakan ubah sesuai layanan toko kamu.
+   Harga dihitung per 1.000 jumlah. */
+const DEFAULT_CATALOG = {
+  Instagram: [
+    {id:"ig-follow",name:"Instagram Followers",desc:"Contoh layanan penambahan followers Instagram. Pastikan akun tidak privat.",min:100,max:10000,rate:5000,fav:true},
+    {id:"ig-like",name:"Instagram Likes",desc:"Contoh layanan penambahan likes pada postingan Instagram.",min:50,max:5000,rate:2000,fav:false}
+  ],
+  TikTok: [
+    {id:"tt-follow",name:"TikTok Followers",desc:"Contoh layanan penambahan followers TikTok. Gunakan link profil yang benar.",min:100,max:10000,rate:7000,fav:true},
+    {id:"tt-like",name:"TikTok Likes",desc:"Contoh layanan penambahan likes pada video TikTok.",min:50,max:10000,rate:1500,fav:false}
+  ],
+  YouTube: [
+    {id:"yt-sub",name:"YouTube Subscribers",desc:"Contoh layanan penambahan subscriber YouTube.",min:100,max:5000,rate:15000,fav:true},
+    {id:"yt-view",name:"YouTube Views",desc:"Contoh layanan penambahan views video YouTube.",min:500,max:50000,rate:3000,fav:false}
+  ],
+  Facebook: [
+    {id:"fb-follow",name:"Facebook Followers",desc:"Contoh layanan penambahan followers Facebook.",min:100,max:10000,rate:6000,fav:false}
+  ]
+};
+const CATALOG_KEY="rulz_catalog_v1";
+function loadCatalog(){
+  try{const saved=JSON.parse(localStorage.getItem(CATALOG_KEY));return saved&&typeof saved==="object"?saved:JSON.parse(JSON.stringify(DEFAULT_CATALOG))}
+  catch(e){return JSON.parse(JSON.stringify(DEFAULT_CATALOG))}
+}
+let services=loadCatalog();
+function saveCatalog(){localStorage.setItem(CATALOG_KEY,JSON.stringify(services))}
+function makeId(){return "svc-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6)}
+
+const category=document.getElementById("category");
+const service=document.getElementById("service");
+const favoriteOnly=document.getElementById("favoriteOnly");
+const description=document.getElementById("description");
+const quantity=document.getElementById("quantity");
+const cost=document.getElementById("cost");
+const minLabel=document.getElementById("minLabel");
+const maxLabel=document.getElementById("maxLabel");
+const result=document.getElementById("result");
+let selected=null;
+
+function rupiah(value){return new Intl.NumberFormat("id-ID").format(value)}
+function refreshCustomerCategories(){
+  const old=category.value; category.innerHTML='<option value="">Pilih...</option>';
+  Object.keys(services).forEach(name=>{const opt=document.createElement("option");opt.value=name;opt.textContent=name;category.appendChild(opt)});
+  if(services[old])category.value=old;
+}
+refreshCustomerCategories();
+function fillServices(){
+  const list=services[category.value]||[];
+  const shown=favoriteOnly.checked?list.filter(item=>item.fav):list;
+  service.innerHTML='<option value="">Pilih...</option>';
+  shown.forEach(item=>{
+    const opt=document.createElement("option");
+    opt.value=item.id; opt.textContent=item.name; service.appendChild(opt);
+  });
+  service.disabled=!category.value;
+  resetSelection();
+}
+function resetSelection(){
+  selected=null; quantity.value=""; quantity.disabled=true;
+  quantity.min=0; quantity.max=0; minLabel.textContent="Min: 0"; maxLabel.textContent="Max: 0";
+  description.textContent="Deskripsi layanan akan muncul setelah kamu memilih layanan.";
+  cost.textContent="0"; result.style.display="none";
+}
+category.addEventListener("change",fillServices);
+favoriteOnly.addEventListener("change",fillServices);
+service.addEventListener("change",()=>{
+  selected=(services[category.value]||[]).find(item=>item.id===service.value)||null;
+  if(!selected){resetSelection();return}
+  description.textContent=selected.desc;
+  minLabel.textContent="Min: "+rupiah(selected.min);
+  maxLabel.textContent="Max: "+rupiah(selected.max);
+  quantity.min=selected.min; quantity.max=selected.max; quantity.disabled=false;
+  quantity.value=selected.min; updateCost();
+});
+function updateCost(){
+  if(!selected||!quantity.value){cost.textContent="0";return}
+  const n=Number(quantity.value);
+  cost.textContent=rupiah(Math.ceil(n/1000*selected.rate));
+}
+quantity.addEventListener("input",updateCost);
+const STORAGE_KEY="rulz_demo_orders_v1";
+function readOrders(){
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}
+}
+function saveOrders(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+function makeOrderCode(){
+  return "RULZ-"+Math.random().toString(36).slice(2,8).toUpperCase();
+}
+function showPage(page){
+  const orderPage=document.getElementById("orderPage");
+  const trackPage=document.getElementById("trackPage");
+  orderPage.style.display=page==="order"?"block":"none";
+  trackPage.style.display=page==="track"?"block":"none";
+  document.getElementById("orderTab").classList.toggle("active",page==="order");
+  document.getElementById("trackTab").classList.toggle("active",page==="track");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("orderForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!selected){alert("Silakan pilih layanan terlebih dahulu.");return}
+  const n=Number(quantity.value);
+  if(!Number.isFinite(n)||n<selected.min||n>selected.max){alert(`Jumlah harus antara ${selected.min} sampai ${selected.max}.`);return}
+  const target=document.getElementById("target").value.trim();
+  const order={
+    code:makeOrderCode(),
+    category:category.value,
+    service:selected.name,
+    target,
+    quantity:n,
+    cost:Math.ceil(n/1000*selected.rate),
+    status:"Pending",
+    createdAt:new Date().toISOString()
+  };
+  const orders=readOrders();
+  orders.push(order);
+  saveOrders(orders);
+  result.innerHTML=`<strong>Pesanan berhasil dicatat di demo ini.</strong><br>Kode pesanan: <strong>${order.code}</strong><br>Kategori: ${order.category}<br>Layanan: ${order.service}<br>Jumlah: ${rupiah(order.quantity)}<br>Estimasi biaya: Rp ${rupiah(order.cost)}<br><small>Simpan kode ini untuk mencoba menu Lacak Pesanan. Ini belum mengirim pesanan ke server atau payment gateway.</small>`;
+  result.style.display="block";
+  document.getElementById("trackingCode").value=order.code;
+});
+function trackOrder(){
+  const code=document.getElementById("trackingCode").value.trim().toUpperCase();
+  const box=document.getElementById("trackingResult");
+  if(!code){
+    box.innerHTML="Masukkan kode pesanan terlebih dahulu.";
+    box.style.display="block";
+    return;
+  }
+  const order=readOrders().find(item=>item.code===code);
+  if(!order){
+    box.innerHTML="<strong>Pesanan tidak ditemukan.</strong><br>Periksa kembali kode pesanan. Pada versi demo ini, data hanya tersimpan di browser dan perangkat yang sama.";
+    box.style.display="block";
+    return;
+  }
+  const statusText={
+    "Pending":"Menunggu pembayaran atau konfirmasi",
+    "Diproses":"Pesanan sedang diproses",
+    "Sukses":"Pesanan telah selesai",
+    "Gagal":"Pesanan tidak dapat diproses"
+  };
+  box.innerHTML=`<strong>Detail Pesanan</strong>
+    <div class="track-details">
+      Kode: <strong>${order.code}</strong><br>
+      Layanan: <strong>${order.service}</strong><br>
+      Jumlah: <strong>${rupiah(order.quantity)}</strong><br>
+      Biaya: <strong>Rp ${rupiah(order.cost)}</strong><br>
+      Status: <span class="status">${order.status}</span><br>
+      Keterangan: ${statusText[order.status]||"Status pesanan"}
+    </div>`;
+  box.style.display="block";
+}
+document.getElementById("trackButton").addEventListener("click",trackOrder);
+document.getElementById("trackingCode").addEventListener("keydown",event=>{
+  if(event.key==="Enter"){event.preventDefault();trackOrder()}
+});
+
+// ===== ADMIN DASHBOARD (demo lokal) =====
+const ADMIN_PASSWORD="rulzadmin123"; // Ganti sebelum dipakai. Login HTML lokal bukan keamanan server.
+let adminLoggedIn=false;
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(page){
+  ["order","track","admin"].forEach(k=>{
+    document.getElementById(k+"Page").style.display=k===page?"block":"none";
+    document.getElementById(k+"Tab").classList.toggle("active",k===page);
+  });
+  if(page==="admin")openAdmin();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openAdmin(){
+  document.getElementById("adminLogin").style.display=adminLoggedIn?"none":"block";
+  document.getElementById("adminDashboard").style.display=adminLoggedIn?"block":"none";
+  if(adminLoggedIn)renderAdmin();
+}
+document.getElementById("adminLoginButton").addEventListener("click",()=>{
+  const msg=document.getElementById("adminLoginMessage");msg.style.display="block";
+  if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){
+    adminLoggedIn=true;document.getElementById("adminPassword").value="";openAdmin();
+  }else msg.textContent="Password salah. Coba lagi.";
+});
+document.getElementById("adminLogout").addEventListener("click",()=>{adminLoggedIn=false;openAdmin()});
+function renderAdmin(){
+  if(!adminLoggedIn)return;
+  const orders=readOrders(),total=orders.reduce((s,o)=>s+(Number(o.cost)||0),0);
+  document.getElementById("adminStats").innerHTML=
+    `<div class="stat"><b>${orders.length}</b><span>Total pesanan</span></div><div class="stat"><b>${orders.filter(o=>o.status==="Pending").length}</b><span>Pending</span></div><div class="stat"><b>Rp ${rupiah(total)}</b><span>Total nilai</span></div>`;
+  const sel=document.getElementById("serviceCategory"),old=sel.value;sel.innerHTML="";
+  Object.keys(services).forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o)});
+  if(services[old])sel.value=old;
+  renderCatalog();renderAdminOrders();
+}
+function renderCatalog(){
+  const root=document.getElementById("catalogList"),names=Object.keys(services);
+  if(!names.length){root.innerHTML='<div class="empty">Belum ada kategori.</div>';return}
+  root.innerHTML=names.map(name=>`<div class="category-admin"><div class="category-title"><span>${escapeHTML(name)} (${services[name].length})</span><button class="small-btn" data-delete-category="${escapeHTML(name)}">Hapus kategori</button></div>
+    ${services[name].length?services[name].map(x=>`<div class="service-admin"><strong>${escapeHTML(x.name)}</strong>${x.fav?" ★":""}<br>${escapeHTML(x.desc)}<br>Min ${rupiah(x.min)} · Max ${rupiah(x.max)} · Rp ${rupiah(x.rate)}/1.000
+    <div class="service-actions"><button class="small-btn" data-edit="${escapeHTML(x.id)}" data-cat="${escapeHTML(name)}">Edit</button><button class="small-btn" data-del="${escapeHTML(x.id)}" data-cat="${escapeHTML(name)}">Hapus</button></div></div>`).join(""):'<div class="empty">Belum ada layanan.</div>'}</div>`).join("");
+  root.querySelectorAll("[data-delete-category]").forEach(b=>b.onclick=()=>{
+    const n=b.dataset.deleteCategory;if(confirm(`Hapus kategori ${n} beserta layanannya?`)){delete services[n];saveCatalog();refreshCustomerCategories();renderAdmin()}
+  });
+  root.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const n=b.dataset.cat,id=b.dataset.del;if(confirm("Hapus layanan ini?")){services[n]=services[n].filter(x=>x.id!==id);saveCatalog();renderAdmin()}
+  });
+  root.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{
+    const n=b.dataset.cat,x=services[n].find(y=>y.id===b.dataset.edit);if(!x)return;
+    document.getElementById("editServiceId").value=x.id;document.getElementById("serviceCategory").value=n;
+    document.getElementById("serviceName").value=x.name;document.getElementById("serviceDesc").value=x.desc;
+    document.getElementById("serviceMin").value=x.min;document.getElementById("serviceMax").value=x.max;
+    document.getElementById("serviceRate").value=x.rate;document.getElementById("serviceFav").checked=!!x.fav;
+    document.getElementById("serviceName").scrollIntoView({behavior:"smooth"});
+  });
+}
+document.getElementById("addCategory").onclick=()=>{
+  const input=document.getElementById("newCategoryName"),n=input.value.trim();
+  if(!n)return alert("Isi nama kategori.");
+  if(Object.keys(services).some(x=>x.toLowerCase()===n.toLowerCase()))return alert("Kategori sudah ada.");
+  services[n]=[];saveCatalog();input.value="";refreshCustomerCategories();renderAdmin();
+};
+function clearServiceForm(){
+  ["editServiceId","serviceName","serviceDesc","serviceMin","serviceMax","serviceRate"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("serviceFav").checked=false;
+}
+document.getElementById("cancelEdit").onclick=clearServiceForm;
+document.getElementById("saveService").onclick=()=>{
+  const cat=document.getElementById("serviceCategory").value,name=document.getElementById("serviceName").value.trim();
+  const desc=document.getElementById("serviceDesc").value.trim(),min=Number(document.getElementById("serviceMin").value);
+  const max=Number(document.getElementById("serviceMax").value),rate=Number(document.getElementById("serviceRate").value);
+  const edit=document.getElementById("editServiceId").value;
+  if(!cat||!name||!desc||!Number.isInteger(min)||!Number.isInteger(max)||min<1||max<min||!Number.isFinite(rate)||rate<0)
+    return alert("Lengkapi data. Min harus ≥1, max ≥ min, harga tidak boleh negatif.");
+  if(edit)Object.keys(services).forEach(k=>services[k]=services[k].filter(x=>x.id!==edit));
+  services[cat].push({id:edit||makeId(),name,desc,min,max,rate,fav:document.getElementById("serviceFav").checked});
+  saveCatalog();clearServiceForm();refreshCustomerCategories();renderAdmin();alert("Layanan tersimpan.");
+};
+document.querySelectorAll("[data-admin-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("selected",x===b));
+  const orders=b.dataset.adminTab==="orders";document.getElementById("catalogPanel").style.display=orders?"none":"block";
+  document.getElementById("ordersPanel").style.display=orders?"block":"none";if(orders)renderAdminOrders();
+});
+function renderAdminOrders(){
+  const root=document.getElementById("adminOrders"),orders=readOrders().slice().reverse();
+  if(!orders.length){root.innerHTML='<div class="empty">Belum ada pesanan tersimpan di browser ini.</div>';return}
+  root.innerHTML=orders.map(o=>`<div class="order-admin"><strong>${escapeHTML(o.code)}</strong><br>${escapeHTML(o.category)} — ${escapeHTML(o.service)}<br>Target: ${escapeHTML(o.target)} · Jumlah: ${rupiah(o.quantity)} · Rp ${rupiah(o.cost)}<br>Status:
+    <select data-status="${escapeHTML(o.code)}">${["Pending","Diproses","Sukses","Gagal"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>
+    <button class="small-btn primary" data-save="${escapeHTML(o.code)}">Simpan status</button></div>`).join("");
+  root.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{
+    const code=b.dataset.save,select=[...root.querySelectorAll("[data-status]")].find(x=>x.dataset.status===code);
+    const all=readOrders(),o=all.find(x=>x.code===code);if(o&&select){o.status=select.value;saveOrders(all);renderAdmin();document.querySelector('[data-admin-tab="orders"]').click();alert("Status diperbarui.")}
+  });
+}
+
+</script>
+</body>
+</html>
